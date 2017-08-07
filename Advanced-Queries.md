@@ -1,12 +1,12 @@
 On this page you will find information on the query capabilities in Fasterflect that go beyond what you can do with standard reflection.
 
 These are the topics you'll find covered on this page:
-* [Introduction](introduction)
-* [Partial name comparisons](partial-name-comparisons)
-* [Name trimming](name-trimming)
-* [Excluding backing members](excluding-backing-members)
-* [Excluding hidden members](excluding-hidden-overridden-or-shadowed-members)
-* [Excluding explicitly implemented interface members](excluding-explicitly-implemented-interface-members)
+* [Introduction](#introduction)
+* [Partial name comparisons](#partial-name-comparisons)
+* [Name trimming](#name-trimming)
+* [Excluding backing members](#excluding-backing-members)
+* [Excluding hidden members](#excluding-hidden-overridden-or-shadowed-members)
+* [Excluding explicitly implemented interface members](#excluding-explicitly-implemented-interface-members)
 
 ## Introduction
 
