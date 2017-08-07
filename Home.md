@@ -11,7 +11,7 @@ Enjoy your stay and thank you for using Fasterflect!
     * [[Advanced Queries]] Explains the Fasterflect querying capabilities not available with standard Reflection
 * [[Accessing]] Introduces the Fasterflect API for constructing instances and accessing members
     * [[2-Minute Guide To Accessing API]] Constructing and access members can't be easier with Fasterflect! This 2-minute code only guide proves it.
-    * [[Object Construction Explains]] how to create object instances using Fasterflect
+    * [[Object Construction]] Explains how to create object instances using Fasterflect
     * [[Standard Access]] Explains how to access members using Fasterflect
     * [[Working with Structs]] Explains how to access members of struct types using Fasterflect
     * [[Using Delegates]] Explains the benefits and usage of the Fasterflect dynamic method delegate API
