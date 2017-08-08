@@ -1,6 +1,6 @@
 The access capability of Fasterflect allows you to perform dynamic invocations such as method invocation, field retrieval and setting, indexer access etc. This feature covers both reference type (including array type) and value type, including struct type. Advanced capability like ref/out, parameter type inference are also supported.
 
-Refer to [[Standard Access]] to learn about this capability of Fasterflect. Like the query capability, custom [flags](#getting-started#bindingflags-values-defined-on-flags) are fully supported in all Fasterflect access API to enable maximum flexibility. Finally, you can refer to the [Delegate API](#using-delegates) to achieve maximum invocation performance with Fasterflect. [Working with Structs] requires a little bit of special treatment. 
+Refer to [[Standard Access]] to learn about this capability of Fasterflect. Like the query capability, custom [flags](#getting-started#bindingflags-values-defined-on-flags) are fully supported in all Fasterflect access API to enable maximum flexibility. Finally, you can refer to the [Delegate API](Using-Delegates) to achieve maximum invocation performance with Fasterflect. [Working with Structs] requires a little bit of special treatment. 
 
 The rest of this page discusses the common conventions for access methods and the underlying dynamic code generation mechanism which enables the great performance of Fasterflect. 
 
