@@ -105,7 +105,7 @@ When working with methods or constructors, sometimes you also want to inspect th
 ```C#
 IList<ParameterInfo> Parameters( this MethodBase method );
 ```
-###Querying for constructors
+### Querying for constructors
 
 Fasterflect provides the following methods for locating constructors on a type:
 ```C#
