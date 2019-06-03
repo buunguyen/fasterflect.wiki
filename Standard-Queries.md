@@ -1,10 +1,10 @@
 These are the topics you'll find covered on this page:
-* [Introduction](introduction)
-* [Querying assemblies](querying-assemblies)
-* [Querying types](querying-types)
-* [Querying for attributes](querying-for-attributes)
-* [Additional querying helpers](additional-querying-helpers)
-* [Links](links)
+* [Introduction](#introduction)
+* [Querying assemblies](#querying-assemblies)
+* [Querying types](#querying-types)
+* [Querying for attributes](#querying-for-attributes)
+* [Additional querying helpers](#additional-querying-helpers)
+* [Links](#links)
 ## Introduction
 
 Before continuing it is important that you have read the Getting Started page, in particular the section on how to customize the behavior of Fasterflect using [Flags], as well as the general introduction to [[Querying]] with Fasterflect.
