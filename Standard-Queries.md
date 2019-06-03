@@ -205,7 +205,7 @@ typeof( Int32 ).Name(); // returns "int"
 typeof( List<Nullable<int>> ).Name(); // returns "List<int?>"
 typeof( IList<DateTime?> ).Name(); // returns "IList<DateTime?>"
 ```
-Links
+### Links
 
 * [[Advanced Queries]] Explains the Fasterflect querying capabilities not available with standard Reflection
 * [[Accessing]] Introduces the Fasterflect API for constructing instances and accessing members
