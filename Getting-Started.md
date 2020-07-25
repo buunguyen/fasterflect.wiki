@@ -3,11 +3,11 @@
 The information on this page is meant to help you get up and running with Fasterflect in no time.
 
 These are the topics you'll find covered on this page:
-Using Fasterflect
-* [Customizing the behavior of Fasterflect](Customizing-the-behavior-of-Fasterflect)
-* [Caching in Fasterflect](Caching-in-Fasterflect)
-* [Using Fasterflect](Using-Fasterflect)
+* [Using Fasterflect](#Using-Fasterflect)
+* [Customizing the behavior of Fasterflect](#Customizing-the-behavior-of-Fasterflect)
+* [Caching in Fasterflect](#Caching-in-Fasterflect)
 
+## Using-Fasterflect
 In order to get started with the library you must add a reference to the Fasterflect assembly (which is the Fasterflect.dll file) and add a using directive to the Fasterflect namespace in your source files. Fasterflect does not use a configuration file or section, nor does it currently provide any other means of configuration.
 
 Fasterflect offers 3 major areas of functionality, click the links provided to explore more about them.
@@ -54,7 +54,7 @@ These flags allow Fasterflect to provide querying capabilities that go beyond wh
 
 Fasterflect will use either InstanceAnyVisibility or StaticAnyVisibility (depending on the context) whenever the Flags parameter is omitted.
 
-### Caching in Fasterflect
+## Caching in Fasterflect
 
 Fasterflect uses light-weight code generation (LWCG) using dynamic methods to speed up access operations, i.e. method invocation, field value retrieval etc. (unfortunately, the same cannot be done for the lookup operations). Although generating the dynamic method is very fast it takes a significant amount of time to JIT-compile the code. To minimize this overhead Fasterflect caches all of the dynamic methods it creates. The underlying cache is thread safe and cache entries are wrapped in WeakReference objects to allow them to be reclaimed by the garbage collector if you're running low on memory. As such you don't really need to worry about the presence of the cache, since it operates silently and safely behind the scenes. 
 
