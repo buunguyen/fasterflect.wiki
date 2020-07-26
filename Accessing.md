@@ -1,6 +1,6 @@
 The access capability of Fasterflect allows you to perform dynamic invocations such as method invocation, field retrieval and setting, indexer access etc. This feature covers both reference type (including array type) and value type, including struct type. Advanced capability like ref/out, parameter type inference are also supported.
 
-Refer to [[Standard Access]] to learn about this capability of Fasterflect. Like the query capability, custom [flags](#getting-started#bindingflags-values-defined-on-flags) are fully supported in all Fasterflect access API to enable maximum flexibility. Finally, you can refer to the [Delegate API](Using-Delegates) to achieve maximum invocation performance with Fasterflect. [Working with Structs] requires a little bit of special treatment. 
+Refer to [[Standard Access]] to learn about this capability of Fasterflect. Like the query capability, custom [flags](../getting-started#bindingflags-values-defined-on-flags) are fully supported in all Fasterflect access API to enable maximum flexibility. Finally, you can refer to the [Delegate API](../Using-Delegates) to achieve maximum invocation performance with Fasterflect. [[Working with Structs]] requires a little bit of special treatment. 
 
 The rest of this page discusses the common conventions for access methods and the underlying dynamic code generation mechanism which enables the great performance of Fasterflect. 
 
@@ -18,12 +18,14 @@ Some access method require an array of types indicating parameter types of const
 ### Ref/Out Parameters
 
 When a method or constructor accepts ref/out parameter, you can employ the convention of passing an object array as the arguments and calling MakeByRefType() on the actual type of the ref/out parameter. For example the method Walk in class Person is defined as internal void Walk( double meters, out double metersTravelled ). You can invoke this method and retrieve the out value as follow:
+```C#
 var person = new Person();
 var arguments = new object[] { 10d, null };
 person.CallMethod( "Walk", new[] { typeof(double), typeof(double).MakeByRefType() }, arguments );
 Assert.AreEqual( person.GetFieldValue( "metersTravelled" ), arguments[ 1 ] );
+```
 
-How Great Performance Is Achieved by Fasterflect
+### How Great Performance Is Achieved by Fasterflect
 
 The access engine of Fasterflect is built based on .NET 2.0's Dynamic Methods which allow methods to be built at runtime using the Common Intermediate Language (CIL). After being built, dynamic methods can be casted into delegates and invoked just like normal CLR delegates.
 
@@ -57,7 +59,7 @@ Notice that we only need to generate the code once, and then can reuse it for al
 That is the idea. However, generating and compiling high-level code (or building a CodeDOM tree) is not the only option. Another option is generating CIL directly and skipping all the compilation overhead. We can do that either by using classes in the Reflection Emit namespace to build a .NET assembly, module, and type at runtime, or by using Dynamic Methods. Among all these options, Dynamic Method is selected for the following reasons:
 * Dynamic Methods can be declared to skip visibility. If a member is declared as private, the body of a dynamic method can still access it directly instead of via Reflection. This is not the case with the alternatives.
 * We don't need to write code to build modules, types etc.; instead, we can just write code for Dynamic Methods, and .NET takes care of the rest.
-* Dynamic Methods can be garbage-collected while methods built with the alternatives cannot be unloaded once loaded into the app-domain. (Refer to [this page](#home#caching-in-fasterflect) to see how is fact is employed within Fasterflect to build a memory-sensitive library.)
+* Dynamic Methods can be garbage-collected while methods built with the alternatives cannot be unloaded once loaded into the app-domain. (Refer to [this page](../Getting-Started#caching-in-fasterflect) to see how is fact is employed within Fasterflect to build a memory-sensitive library.)
 
 The code to generate a dynamic method invoking a no-argument instance method of a specific type would look something like below. (Assume the delegate MethodInvoker is already declared as public delegate object MethodInvoker(object target);.)
 ```C#
