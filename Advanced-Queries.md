@@ -10,7 +10,7 @@ These are the topics you'll find covered on this page:
 
 ## Introduction
 
-Before you read on please make sure that you have read the [Getting Started] page, in particular the section on how to customize the behavior of Fasterflect using [Flags][Flags].
+Before you read on please make sure that you have read the [[Getting Started]] page, in particular the section on how to customize the behavior of Fasterflect using [Flags][Flags].
 
 ## Partial name comparisons
 
@@ -83,6 +83,5 @@ Assert.AreEqual( 1, properties.Count );
 // with Fasterflect we can easily ignore these members
 IList<PropertyInfo> properties = typeof(Counter).Properties( Flags.InstanceAnyVisibility | Flags.ExcludeExplicitlyImplemented );
 Assert.AreEqual( 0, properties.Count );
-
-[Flags]: (getting-started#bindingflags-values-defined-on-flags)
 ```
+[Flags]: (getting-started#bindingflags-values-defined-on-flags)
