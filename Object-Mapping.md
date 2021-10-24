@@ -44,6 +44,8 @@ void Map( this object source, object target, params string[] names );
 
 Speedup the process with Delegate API
 
+## Delegate API
+
 [Delegate API](using-delegates) is available for object mapping too! Use the following extension methods to access to the mapping delegates.
 ```C#
 public static ObjectMapper DelegateForMap(this Type sourceType, Type targetType, params string[] names);
